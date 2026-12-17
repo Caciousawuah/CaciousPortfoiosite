@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cacious Portfolio - Multimedia Studio</title>
+    <link rel="icon" href="static/multimedia/favicon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <a href="index.html" class="logo" style="text-decoration: none;">Cacious.</a>
+        <div class="menu-toggle" id="menuToggle">☰</div>
+        <ul class="nav-links" id="navMenu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="multimedia.html" class="active">Multimedia</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <a href="https://github.com/Caciousawuah" target="_blank" rel="noopener noreferrer" class="nav-github">
+            <i class="fab fa-github"></i> @Caciousawuah
+        </a>
+    </nav>
+</header>
+
+<section class="content">
+    <div class="section-header">
+        <h2>Multimedia Gallery &amp; Studio</h2>
+        <div class="bar"></div>
+        <p class="section-desc">Load new pictures, videos, or audio anytime to update your portfolio showcase. Files added here are saved persistently in your browser.</p>
+    </div>
+
+    <!-- DYNAMIC UPLOAD & MEDIA LOADER PANEL -->
+    <div class="media-upload-panel">
+        <div class="media-panel-header">
+            <h3><i class="fas fa-cloud-upload-alt" style="color: var(--primary-color); margin-right: 10px;"></i>Add Pictures &amp; Videos Anytime</h3>
+            <div class="media-mode-tabs">
+                <button type="button" id="tabUploadBtn" class="filter-pill active">Upload Files</button>
+                <button type="button" id="tabUrlBtn" class="filter-pill">Add URL / Folder Path</button>
+            </div>
+        </div>
+
+        <div id="uploadFilePane">
+            <div class="media-form-row">
+                <input type="text" id="mediaTitleInput" class="media-input" placeholder="Optional title (e.g. Project Demo Video)">
+                <input type="text" id="mediaDescInput" class="media-input" placeholder="Optional short description...">
+            </div>
+            <div class="dropzone" id="mediaDropzone">
+                <i class="fas fa-photo-video"></i>
+                <h4>Drag &amp; Drop Pictures, Videos, or Audio Here</h4>
+                <p>Or click to browse from your computer (JPG, PNG, WEBP, MP4, WEBM, MP3) — supports multiple files at once.</p>
+                <input type="file" id="mediaFileInput" accept="image/*,video/*,audio/*" multiple hidden>
+            </div>
+        </div>
+
+        <div id="addUrlPane" style="display: none;">
+            <form id="mediaUrlForm">
+                <div class="media-form-row">
+                    <input type="text" id="mediaUrlInput" class="media-input" placeholder="Image/Video URL or relative path (e.g. static/multimedia/demo.mp4)" required>
+                    <select id="mediaUrlType" class="media-input" style="max-width: 170px;">
+                        <option value="auto">Auto-Detect</option>
+                        <option value="image">Picture</option>
+                        <option value="video">Video</option>
+                        <option value="audio">Audio</option>
+                    </select>
+                </div>
+                <div class="media-form-row">
+                    <input type="text" id="mediaUrlTitle" class="media-input" placeholder="Title (e.g. Campus Tech Event)">
+                    <input type="text" id="mediaUrlDesc" class="media-input" placeholder="Short description">
+                    <button type="submit" class="btn" style="border-radius: 12px; padding: 12px 24px;">Add to Gallery</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- GALLERY FILTER BAR -->
+    <div class="media-toolbar">
+        <div class="filter-pills">
+            <button type="button" class="filter-pill active" data-media-filter="all">All Media</button>
+            <button type="button" class="filter-pill" data-media-filter="image">Pictures</button>
+            <button type="button" class="filter-pill" data-media-filter="video">Videos</button>
+            <button type="button" class="filter-pill" data-media-filter="audio">Audio</button>
+        </div>
+        <span id="mediaCountBadge" class="repo-date">0 items</span>
+    </div>
+
+    <!-- DYNAMIC MEDIA GRID -->
+    <div class="media-grid" id="mediaGalleryGrid"></div>
+</section>
+
+<!-- LIGHTBOX MODAL -->
+<div class="lightbox-modal" id="mediaLightbox">
+    <div class="lightbox-content">
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close Preview">&times;</button>
+        <h3 id="lightboxTitle" style="margin-bottom: 14px;">Media Preview</h3>
+        <div class="lightbox-media-wrap" id="lightboxMediaWrap"></div>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-content" style="text-align: center; padding: 30px 20px; border-top: 1px solid var(--glass-border); margin-top: auto; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(8px);">
+        <div class="footer-socials">
+            <a href="https://github.com/Caciousawuah" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/awuah-cacious-857bb8279" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://www.facebook.com/share/1DDdsTGLj2/" target="_blank" rel="noopener noreferrer" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="mailto:caciousawuah678@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+        </div>
+        <p style="color: var(--text-secondary); font-size: 0.95rem;">&copy; 2026 Awuah Cacious Atta. Crafted with passion &amp; modern web engineering.</p>
+    </div>
+</footer>
+<div id="toastBanner" class="toast-banner"></div>
+<script src="static/js/main.js"></script>
+</body>
+</html>

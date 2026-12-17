@@ -1,0 +1,7 @@
+# Runtime SQLite database (auto-created by includes/db.php)
+contacts.db
+
+# Dependencies & OS files
+node_modules/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,28 @@
+[
+  {
+    "id": "default-developer-avatar",
+    "title": "Developer Avatar Illustration",
+    "type": "image",
+    "src": "static/multimedia/developer-avatar.jpg",
+    "objectPosition": "center 12%",
+    "description": "Developer portrait featured in the portfolio multimedia showcase.",
+    "sourceLabel": "Built-in Asset"
+  },
+  {
+    "id": "default-profile-jpg",
+    "title": "Portrait & Hero Backdrop",
+    "type": "image",
+    "src": "static/multimedia/profile.jpg",
+    "objectPosition": "center 72%",
+    "description": "Primary portrait photograph used for the portfolio hero section and About page.",
+    "sourceLabel": "Built-in Asset"
+  },
+  {
+    "id": "default-biblequiz-jpeg",
+    "title": "Cacious Bible Quiz Flyer",
+    "type": "image",
+    "src": "static/multimedia/CaciousBibleQuiz.jpeg",
+    "description": "Promotional graphic design for the Cacious Bible Quiz web application.",
+    "sourceLabel": "Built-in Asset"
+  }
+]
